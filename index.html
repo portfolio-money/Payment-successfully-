@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Payment Confirmation</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #eef2f7;
+            padding: 20px;
+        }
+        .card {
+            max-width: 750px;
+            margin: auto;
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .logo {
+            width: 180px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            color: #1a237e;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin: 20px 0;
+            color: #555;
+        }
+        .section {
+            margin: 15px 0;
+            text-align: left;
+        }
+        .section-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .highlight {
+            background: #e8f5e9;
+            padding: 10px;
+            border-left: 5px solid green;
+            margin-top: 15px;
+            text-align: left;
+        }
+        .hold {
+            background: #ffebee;
+            padding: 10px;
+            border-left: 5px solid red;
+            margin-top: 15px;
+            text-align: left;
+        }
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- LOGO -->
+    <img src="https://via.placeholder.com/180x60?text=IC+Markets" alt="IC Markets Logo" class="logo">
+
+    <h1>Payment Confirmation Notice</h1>
+
+    <div class="top-bar">
+        <div><strong>Reference:</strong> SA-INV-0426</div>
+        <div id="liveDate"></div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Client Information</div>
+        Name: MR ANDRE AC DE JAGER
+    </div>
+
+    <div class="section">
+        <div class="section-title">Banking Details</div>
+        Bank: STANDARD BANK<br>
+        Account Number: 10108574472
+    </div>
+
+    <div class="section">
+        <div class="section-title">Portfolio Summary</div>
+        Profit Balance: R24,800,000<br>
+        Bonus: R18,000.00<br>
+        Withdrawal Fee: R720.00
+    </div>
+
+    <div class="highlight">
+        ✔ A total amount of <strong>R24,800,000</strong> and bonus of <strong>R18,000.00</strong> has been initiated for transfer.
+    </div>
+
+    <div class="hold">
+        ⚠ Transaction Status: ON HOLD<br><br>
+        To release the funds, an unlocking fee of <strong>R720.00</strong> is required within 24 hours.
+    </div>
+
+    <div class="footer">
+        This is a system-generated statement. Please keep it for your records.
+    </div>
+
+</div>
+
+<script>
+    function showDate() {
+        const now = new Date();
+        document.getElementById("liveDate").innerHTML =
+            now.toLocaleDateString() + " " + now.toLocaleTimeString();
+    }
+
+    setInterval(showDate, 1000);
+    showDate();
+</script>
+
+</body>
+</html>
